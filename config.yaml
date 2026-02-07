@@ -1,0 +1,31 @@
+# Volume Trading Bot Configuration
+
+prediction:
+  horizon: 5                    # Bars ahead to predict
+  confidence_threshold: 0.6     # Minimum confidence to generate signal
+  stop_loss_pct: 0.02          # 2% stop loss
+  take_profit_pct: 0.04        # 4% take profit (2:1 R/R)
+
+features:
+  volume_profile_bins: 20
+  ofi_windows: [5, 10, 20, 50]
+  vwap_window: 20
+  price_history_window: 100
+
+weights:
+  ofi_10: 0.25
+  cumulative_delta: 0.20
+  vwap_deviation: 0.15
+  bid_ask_ratio: 0.10
+  volume_acceleration: 0.10
+  profile_skew: 0.10
+  depth_imbalance: 0.05
+  price_velocity: 0.05
+
+data:
+  bar_interval: "1Min"
+  min_trades_per_bar: 5
+  
+output:
+  training_file: "data/processed/training_data.jsonl"
+  log_level: "INFO"
